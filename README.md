@@ -18,22 +18,6 @@ A baseline 8-bit CLA is also implemented for comparison.
 - `Post_Layout/` – Extracted netlists and simulations
 - `VERILOG/` – Verilog modules and testbenches
 
-## Tools Used
-
-- MAGIC
-- NGSpice
-- AMD Vivado
-
-## Running Simulations
-
-Navigate to the required folder and run:
-
-```bash
-ngspice <file>.cir
-```
-
-Make sure `TSMC_180nm.txt` is present in the same folder.
-
 ## Key Results
 
 The project includes schematic and post-layout simulations, functional verification, timing analysis, power measurements and a comparison of the baseline and SIMD adder designs.
