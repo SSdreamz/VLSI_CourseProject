@@ -1,0 +1,40 @@
+magic
+tech scmos
+timestamp 1796036085
+<< nwell >>
+rect -4 33 22 64
+<< ntransistor >>
+rect 8 8 10 13
+<< ptransistor >>
+rect 8 40 10 50
+<< ndiffusion >>
+rect 6 8 8 13
+rect 10 8 12 13
+<< pdiffusion >>
+rect 6 40 8 50
+rect 10 40 12 50
+<< ndcontact >>
+rect 2 8 6 13
+rect 12 8 16 13
+<< pdcontact >>
+rect 2 40 6 50
+rect 12 40 16 50
+<< polysilicon >>
+rect 8 50 10 53
+rect 8 13 10 40
+rect 8 5 10 8
+<< polycontact >>
+rect 4 17 8 21
+<< metal1 >>
+rect 0 56 20 60
+rect 2 50 6 56
+rect 0 17 4 21
+rect 12 13 16 40
+rect 2 4 6 8
+rect 2 0 20 4
+<< labels >>
+rlabel metal1 1 18 1 18 3 IN
+rlabel metal1 14 20 14 20 1 OUT
+rlabel metal1 10 2 10 2 1 GND
+rlabel metal1 10 58 10 58 1 VDD
+<< end >>

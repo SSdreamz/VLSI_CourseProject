@@ -1,0 +1,140 @@
+magic
+tech scmos
+timestamp 1796145535
+<< polysilicon >>
+rect 701 492 703 505
+rect 711 492 713 505
+<< polycontact >>
+rect 700 488 704 492
+rect 710 488 714 492
+<< metal1 >>
+rect -30 556 744 560
+rect -30 409 -26 556
+rect 573 526 578 528
+rect 561 517 564 520
+rect 649 517 659 521
+rect 560 500 1300 504
+rect 704 488 705 492
+rect 714 488 715 492
+rect 710 471 715 488
+rect 740 480 1535 485
+rect 676 466 715 471
+rect 14 444 573 449
+rect 578 444 1409 449
+rect 966 344 969 347
+rect 2366 344 2369 347
+rect 46 331 49 334
+rect 1135 273 1138 276
+rect 2535 273 2538 276
+rect 966 265 969 268
+rect 1055 265 1058 268
+rect 1095 265 1098 268
+rect 2366 265 2369 268
+rect 2455 265 2458 268
+rect 2495 265 2498 268
+rect 26 217 29 220
+rect 126 217 129 220
+rect 226 217 229 220
+rect 326 217 329 220
+rect 1426 217 1429 220
+rect 1526 217 1529 220
+rect 1626 217 1629 220
+rect 1726 217 1729 220
+rect -30 -26 -26 90
+rect 26 51 29 54
+rect 126 51 129 54
+rect 226 51 229 54
+rect 326 51 329 54
+rect 1300 35 1305 39
+rect 1370 -26 1374 95
+rect 1426 51 1429 54
+rect 1526 51 1529 54
+rect 1626 51 1629 54
+rect 1726 51 1729 54
+rect 2700 35 2705 39
+rect -30 -30 1374 -26
+<< m2contact >>
+rect 573 528 578 533
+rect 671 528 676 533
+rect 735 528 740 533
+rect 1300 499 1305 504
+rect 700 483 705 488
+rect 735 480 740 485
+rect 1535 480 1540 485
+rect 671 466 676 471
+rect 9 444 14 449
+rect 573 444 578 449
+rect 1409 444 1414 449
+rect 700 436 705 441
+rect 1300 310 1305 315
+rect 1300 30 1305 35
+rect 2700 30 2705 35
+<< metal2 >>
+rect 573 449 578 528
+rect 671 471 676 528
+rect 9 331 14 444
+rect 700 441 705 483
+rect 735 485 740 528
+rect 1300 315 1305 499
+rect 1409 331 1414 444
+rect 1535 436 1540 480
+rect 1300 -45 1305 30
+rect 2700 -45 2705 30
+rect 1300 -50 2705 -45
+use cla4_hand  CLA0
+timestamp 1796127486
+transform 1 0 0 0 1 0
+box -30 0 1305 441
+use cla4_hi  CLA1
+timestamp 1796135616
+transform 1 0 1400 0 1 0
+box -30 0 1305 441
+use and2  XCIN_GATE
+timestamp 1796036311
+transform 1 0 693 0 1 500
+box -4 0 54 64
+use dff  XFSIMD
+timestamp 1796105345
+transform 1 0 560 0 1 500
+box -4 0 95 64
+use inv  XSIMDINV
+timestamp 1796036085
+transform 1 0 659 0 1 500
+box -4 0 22 64
+<< labels >>
+rlabel metal1 -28 558 -28 558 3 VDD
+rlabel metal1 27 52 27 52 1 A0
+rlabel metal1 127 52 127 52 1 A1
+rlabel metal1 227 52 227 52 1 A2
+rlabel metal1 327 52 327 52 1 A3
+rlabel metal1 27 218 27 218 1 B0
+rlabel metal1 127 218 127 218 1 B1
+rlabel metal1 227 218 227 218 1 B2
+rlabel metal1 327 218 327 218 1 B3
+rlabel metal1 47 332 47 332 1 Cin
+rlabel metal1 1427 52 1427 52 1 A4
+rlabel metal1 1527 52 1527 52 1 A5
+rlabel metal1 1627 52 1627 52 1 A6
+rlabel metal1 1727 52 1727 52 1 A7
+rlabel metal1 1427 218 1427 218 1 B4
+rlabel metal1 1527 218 1527 218 1 B5
+rlabel metal1 1627 218 1627 218 1 B6
+rlabel metal1 1727 218 1727 218 1 B7
+rlabel metal1 967 266 967 266 1 S0
+rlabel metal1 1056 266 1056 266 1 S1
+rlabel metal1 1096 266 1096 266 1 S2
+rlabel metal1 1136 274 1136 274 1 S3
+rlabel metal1 2367 266 2367 266 1 S4
+rlabel metal1 2456 266 2456 266 1 S5
+rlabel metal1 2496 266 2496 266 1 S6
+rlabel metal1 2536 274 2536 274 1 S7
+rlabel metal1 967 345 967 345 1 COUT_LOWER
+rlabel metal1 2367 345 2367 345 1 COUT
+rlabel metal2 702 470 702 470 1 C4L
+rlabel metal1 654 519 654 519 1 QSIMD
+rlabel metal1 562 518 562 518 1 SIMD_MODE
+rlabel metal1 690 468 690 468 1 SIMD_B
+rlabel metal1 1000 482 1000 482 1 CIN_UPPER
+rlabel metal1 300 446 300 446 1 CLK
+rlabel metal1 1000 502 1000 502 1 GND
+<< end >>
