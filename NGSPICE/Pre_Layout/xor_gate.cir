@@ -1,0 +1,49 @@
+.include "TSMC_180nm.txt"
+
+.param lambda=0.09u
+.param Length=2*lambda
+
+.param Width_N=5*lambda
+.param Width_P=10*lambda
+
+.param AS_N={Width_N*2.5*Length}
+.param AD_N={Width_N*2.5*Length}
+.param PS_N={2*(Width_N+2.5*Length)}
+.param PD_N={2*(Width_N+2.5*Length)}
+
+.param AS_P={Width_P*2.5*Length}
+.param AD_P={Width_P*2.5*Length}
+.param PS_P={2*(Width_P+2.5*Length)}
+.param PD_P={2*(Width_P+2.5*Length)}
+
+.subckt XOR_GATE A B P VDD
+MP1 X1 A VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN1 X1 A 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PS_N}
+
+MP2 P B A VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AS_P} PS={PS_P} PD={PS_P}
+MN2 P B X1 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PS_N}
+
+MP3 P A B VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AS_P} PS={PS_P} PD={PS_P}
+MN3 P X1 B 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PS_N}
+.ends XOR_GATE
+
+VDD VDD 0 DC 1.8
+
+VA A 0 PWL(0n 0 2n 0 2.1n 1.8 6n 1.8 6.1n 0 10n 0)
+VB B 0 PWL(0n 0 4n 0 4.1n 1.8 8n 1.8 8.1n 0 10n 0)
+
+XXOR A B P VDD XOR_GATE
+
+.tran 5p 10n
+
+.control
+set hcopypscolor=1
+set color0=black
+set color1=white
+
+run
+
+set curplottitle="Sayana Sajan-2025102094-XOR Gate Transient Response"
+plot V(A)+5 V(B)+2.5 V(P)
+.endc
+.end

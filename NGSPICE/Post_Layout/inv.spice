@@ -1,0 +1,17 @@
+* SPICE3 file created from inv.ext - technology: scmos
+
+M1000 OUT IN GND Gnd CMOSN w=0.45u l=0.18u
++  ad=0.243p pd=1.98u as=0.243p ps=1.98u
+M1001 OUT IN VDD VDD CMOSP w=0.9u l=0.18u
++  ad=0.486p pd=2.88u as=0.486p ps=2.88u
+C0 VDD OUT 0.00976f
+C1 VDD IN 0.02102f
+C3 IN OUT 0.02837f
+C4 GND OUT 0.03796f
+C5 GND IN 0.023f
+C6 VDD OUT 0.04836f
+C7 VDD IN 0.00226f
+C9 OUT 0 0.08973f
+C10 VDD 0 0.06463f
+C11 IN 0 0.23878f
+C12 VDD 0 0.80955f

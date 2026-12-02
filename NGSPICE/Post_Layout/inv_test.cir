@@ -1,0 +1,63 @@
+* Inverter: schematic vs post-layout
+
+.include TSMC_180nm.txt
+
+.param lambda=0.09u
+.param Length=2*lambda
+.param Width_N=5*lambda
+.param Width_P=10*lambda
+.param WN_LOAD=10*lambda
+.param WP_LOAD=20*lambda
+.param AS_N={Width_N*2.5*Length}
+.param AD_N={Width_N*2.5*Length}
+.param PS_N={2*(Width_N+2.5*Length)}
+.param PD_N={2*(Width_N+2.5*Length)}
+.param AS_P={Width_P*2.5*Length}
+.param AD_P={Width_P*2.5*Length}
+.param PS_P={2*(Width_P+2.5*Length)}
+.param PD_P={2*(Width_P+2.5*Length)}
+.param AS_NL={WN_LOAD*2.5*Length}
+.param AD_NL={WN_LOAD*2.5*Length}
+.param PS_NL={2*(WN_LOAD+2.5*Length)}
+.param PD_NL={2*(WN_LOAD+2.5*Length)}
+.param AS_PL={WP_LOAD*2.5*Length}
+.param AD_PL={WP_LOAD*2.5*Length}
+.param PS_PL={2*(WP_LOAD+2.5*Length)}
+.param PD_PL={2*(WP_LOAD+2.5*Length)}
+
+.subckt INV IN OUT VDD
+MP1 OUT IN VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN1 OUT IN 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+.ends INV
+
+.subckt INV_LOAD IN OUT VDD
+MP1 OUT IN VDD VDD CMOSP W={WP_LOAD} L={Length} AS={AS_PL} AD={AD_PL} PS={PS_PL} PD={PD_PL}
+MN1 OUT IN 0 0 CMOSN W={WN_LOAD} L={Length} AS={AS_NL} AD={AD_NL} PS={PS_NL} PD={PD_NL}
+.ends INV_LOAD
+
+.include inv.spice
+
+VDD VDD 0 1.8
+VIN  IN  0 PULSE(0 1.8 1n 50p 50p 2n 4n)
+VINS INS 0 PULSE(0 1.8 1n 50p 50p 2n 4n)
+
+XLOAD1 OUT  L1 VDD INV_LOAD
+XSCH   INS OUTS VDD INV
+XLOAD2 OUTS L2 VDD INV_LOAD
+
+.tran 1p 10n
+.control
+set hcopypscolor=1
+set color0=black
+set color1=white
+run
+
+set curplottitle="Sayana Sajan-2025102094-Inverter Post-Layout Transient Response"
+plot v(in)+2.5 v(out)
+
+meas tran tphl_sch  trig v(ins) val=0.9 rise=1 targ v(outs) val=0.9 fall=1
+meas tran tplh_sch  trig v(ins) val=0.9 fall=1 targ v(outs) val=0.9 rise=1
+meas tran tphl_post trig v(in)  val=0.9 rise=1 targ v(out)  val=0.9 fall=1
+meas tran tplh_post trig v(in)  val=0.9 fall=1 targ v(out)  val=0.9 rise=1
+.endc
+.end

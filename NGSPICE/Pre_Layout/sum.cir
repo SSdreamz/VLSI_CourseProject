@@ -1,0 +1,144 @@
+.include TSMC_180nm.txt
+
+.param lambda=0.09u
+.param Length=2*lambda
+.param Width_N=240n
+.param Width_P=480n
+
+.param AS_N={Width_N*2.5*Length}
+.param AD_N={Width_N*2.5*Length}
+.param PS_N={2*(Width_N+2.5*Length)}
+.param PD_N={2*(Width_N+2.5*Length)}
+
+.param AS_P={Width_P*2.5*Length}
+.param AD_P={Width_P*2.5*Length}
+.param PS_P={2*(Width_P+2.5*Length)}
+.param PD_P={2*(Width_P+2.5*Length)}
+
+.subckt AND_GATE A B G VDD
+MP1 X1 A VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MP2 X1 B VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN1 X1 A X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN2 X2 B 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP3 G X1 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN3 G X1 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+.ends AND_GATE
+
+.subckt XOR_GATE A B P VDD
+MP1 X1 A VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN1 X1 A 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP2 X2 B VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN2 X2 B 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MN3 P X1 B 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MP3 P A B VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+
+MN4 P A X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MP4 P X1 X2 VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+.ends XOR_GATE
+
+.subckt DOMINO_CARRY P0 P1 P2 P3 G0 G1 G2 G3 Cin CLK C1 C2 C3 C4 VDD
+MP1 D1 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MP2 D2 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MP3 D3 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MP4 D4 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+
+MN1 D4 P3 D3 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN2 D3 P2 D2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN3 D2 P1 D1 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MN4 D1 P0 X1 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN5 X1 Cin X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MN6 D1 G0 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN7 D2 G1 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN8 D3 G2 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN9 D4 G3 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MN10 X2 CLK 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP5 C1 D1 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN11 C1 D1 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP6 C2 D2 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN12 C2 D2 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP7 C3 D3 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN13 C3 D3 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP8 C4 D4 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN14 C4 D4 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+.ends DOMINO_CARRY
+
+VDD VDD 0 1.8
+
+VCLK CLK 0 PULSE(0 1.8 10n 0.1n 0.1n 9.9n 20n)
+
+VA0 A0 0 PWL(0n 0 24n 0 24.1n 1.8 124n 1.8 124.1n 0 164n 0 164.1n 1.8)
+VA1 A1 0 PWL(0n 0 24n 0 24.1n 1.8 64n 1.8 64.1n 0 84n 0 84.1n 1.8)
+VA2 A2 0 PWL(0n 0 24n 0 24.1n 1.8 64n 1.8 64.1n 0 84n 0 84.1n 1.8 124n 1.8 124.1n 0 164n 0 164.1n 1.8)
+VA3 A3 0 PWL(0n 0 24n 0 24.1n 1.8 64n 1.8 64.1n 0 104n 0 104.1n 1.8)
+VB0 B0 0 PWL(0n 0 64n 0 64.1n 1.8)
+VB1 B1 0 PWL(0n 0 164n 0 164.1n 1.8)
+VB2 B2 0 PWL(0n 0 124n 0 124.1n 1.8)
+VB3 B3 0 PWL(0n 0 164n 0 164.1n 1.8)
+VCIN Cin 0 PWL(0n 0 24n 0 24.1n 1.8 44n 1.8 44.1n 0 124n 0 124.1n 1.8 144n 1.8 144.1n 0)
+
+XAND0 A0 B0 G0 VDD AND_GATE
+XXOR0 A0 B0 P0 VDD XOR_GATE
+XAND1 A1 B1 G1 VDD AND_GATE
+XXOR1 A1 B1 P1 VDD XOR_GATE
+XAND2 A2 B2 G2 VDD AND_GATE
+XXOR2 A2 B2 P2 VDD XOR_GATE
+XAND3 A3 B3 G3 VDD AND_GATE
+XXOR3 A3 B3 P3 VDD XOR_GATE
+
+XDOMINO P0 P1 P2 P3 G0 G1 G2 G3 Cin CLK C1 C2 C3 C4 VDD DOMINO_CARRY
+
+XXOR_S0 P0 Cin S0 VDD XOR_GATE
+XXOR_S1 P1 C1 S1 VDD XOR_GATE
+XXOR_S2 P2 C2 S2 VDD XOR_GATE
+XXOR_S3 P3 C3 S3 VDD XOR_GATE
+
+CP0 P0 0 10f
+CP1 P1 0 10f
+CP2 P2 0 10f
+CP3 P3 0 10f
+CG0 G0 0 10f
+CG1 G1 0 10f
+CG2 G2 0 10f
+CG3 G3 0 10f
+
+CC1 C1 0 10f
+CC2 C2 0 10f
+CC3 C3 0 10f
+CC4 C4 0 10f
+
+CS0 S0 0 10f
+CS1 S1 0 10f
+CS2 S2 0 10f
+CS3 S3 0 10f
+
+.tran 20p 190n
+
+.control
+set hcopypscolor=1
+set color0=black
+set color1=white
+
+run
+
+set curplottitle="Sayana Sajan 2025102094"
+plot v(clk)+10 v(s0)+8 v(s1)+6 v(s2)+4 v(s3)+2
+
+plot v(s0)
+plot v(s1)
+plot v(s2)
+plot v(s3)
+plot v(p0) v(cin) v(s0)
+
+.endc
+.endc
+.end

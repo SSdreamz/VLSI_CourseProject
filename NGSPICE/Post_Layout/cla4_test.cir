@@ -1,0 +1,58 @@
+.include TSMC_180nm.txt
+.include cla4_hand.spice
+
+VDD VDD 0 1.8
+.param T=3.136n
+.csparam T={T}
+
+VCLK CLK 0 PULSE(0 1.8 {T/4} 0.1n 0.1n {T/2-0.1n} {T})
+
+VA0 A0 0 PWL(0 0 {1*T+0.05n} 0 {1*T+0.15n} 1.8 {6*T+0.05n} 1.8 {6*T+0.15n} 0 {8*T+0.05n} 0 {8*T+0.15n} 1.8)
+VA1 A1 0 PWL(0 0 {1*T+0.05n} 0 {1*T+0.15n} 1.8 {3*T+0.05n} 1.8 {3*T+0.15n} 0 {4*T+0.05n} 0 {4*T+0.15n} 1.8)
+VA2 A2 0 PWL(0 0 {1*T+0.05n} 0 {1*T+0.15n} 1.8 {3*T+0.05n} 1.8 {3*T+0.15n} 0 {4*T+0.05n} 0 {4*T+0.15n} 1.8 {6*T+0.05n} 1.8 {6*T+0.15n} 0 {8*T+0.05n} 0 {8*T+0.15n} 1.8)
+VA3 A3 0 PWL(0 0 {1*T+0.05n} 0 {1*T+0.15n} 1.8 {3*T+0.05n} 1.8 {3*T+0.15n} 0 {5*T+0.05n} 0 {5*T+0.15n} 1.8)
+VB0 B0 0 PWL(0 0 {3*T+0.05n} 0 {3*T+0.15n} 1.8 {9*T+0.05n} 1.8 {9*T+0.15n} 0)
+VB1 B1 0 PWL(0 0 {8*T+0.05n} 0 {8*T+0.15n} 1.8 {9*T+0.05n} 1.8 {9*T+0.15n} 0)
+VB2 B2 0 PWL(0 0 {6*T+0.05n} 0 {6*T+0.15n} 1.8 {9*T+0.05n} 1.8 {9*T+0.15n} 0)
+VB3 B3 0 PWL(0 0 {8*T+0.05n} 0 {8*T+0.15n} 1.8 {9*T+0.05n} 1.8 {9*T+0.15n} 0)
+VCIN Cin 0 PWL(0 0 {2*T+0.05n} 0 {2*T+0.15n} 1.8 {3*T+0.05n} 1.8 {3*T+0.15n} 0 {6*T+0.05n} 0 {6*T+0.15n} 1.8 {7*T+0.05n} 1.8 {7*T+0.15n} 0 {9*T+0.05n} 0 {9*T+0.15n} 1.8)
+
+.control
+set color0=black
+set color1=white
+let tstop = 11*T
+tran 1p $&tstop
+
+let tdm = 2.6*T
+meas tran tclkb trig v(clk)  val=0.9 fall=3 targ v(clkb) val=0.9 rise=3
+meas tran tc4   trig v(clkb) val=0.9 rise=3 targ v(c4)   val=0.9 rise=1 td=$&tdm
+let t1q = 2*T
+let t2q = 2.25*T
+meas tran d_c4  trig v(qcin) val=0.9 rise=1 td=$&t1q targ v(c4) val=0.9 rise=1 td=$&t2q
+
+let k = 0
+while k < 10
+  let ts = (k + 1.75)*T
+  meas tran s3v find v(s3)   at=$&ts
+  meas tran s2v find v(s2)   at=$&ts
+  meas tran s1v find v(s1)   at=$&ts
+  meas tran s0v find v(s0)   at=$&ts
+  meas tran cov find v(cout) at=$&ts
+  echo "vector $&k :  S3=$&s3v  S2=$&s2v  S1=$&s1v  S0=$&s0v  COUT=$&cov"
+  let k = k + 1
+end
+
+let tp1 = 1*T
+let tp2 = 11*T
+meas tran iavg avg i(vdd) from=$&tp1 to=$&tp2
+let pavg = -1.8*iavg
+let pdp  = pavg*2.976e-9
+let ecyc = pavg*T
+print pavg pdp ecyc
+
+set curplottitle="SayanaSajan-2025102094-q10-fmax-outputs"
+plot v(clk)+12.5 v(cout)+10 v(s3)+7.5 v(s2)+5 v(s1)+2.5 v(s0)
+
+set curplottitle="SayanaSajan-2025102094-q11-supply-current"
+plot -i(vdd)*1000
+.endc

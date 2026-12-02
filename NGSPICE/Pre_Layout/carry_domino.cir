@@ -1,0 +1,96 @@
+.include "TSMC_180nm.txt"
+
+.param lambda=0.09u
+.param Length=2*lambda
+
+.param Width_N=5*lambda
+.param Width_P=10*lambda
+
+.param WKEEP=3*lambda
+.param LKEEP=6*lambda
+
+.param AS_N={Width_N*2.5*Length}
+.param AD_N={Width_N*2.5*Length}
+.param PS_N={2*(Width_N+2.5*Length)}
+.param PD_N={2*(Width_N+2.5*Length)}
+
+.param AS_P={Width_P*2.5*Length}
+.param AD_P={Width_P*2.5*Length}
+.param PS_P={2*(Width_P+2.5*Length)}
+.param PD_P={2*(Width_P+2.5*Length)}
+
+.param AS_K={WKEEP*2.5*LKEEP}
+.param AD_K={WKEEP*2.5*LKEEP}
+.param PS_K={2*(WKEEP+2.5*LKEEP)}
+.param PD_K={2*(WKEEP+2.5*LKEEP)}
+
+.subckt DOMINO_CARRY P0 P1 P2 P3 G0 G1 G2 G3 Cin CLK C1 C2 C3 C4 VDD
+MP1 D1 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MP2 D2 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PS_P}
+MP3 D3 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AS_P} PS={PS_P} PD={PS_P}
+MP4 D4 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AS_P} PS={PS_P} PD={PS_P}
+
+MN1 D4 P3 D3 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+MN2 D3 P2 D2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+MN3 D2 P1 D1 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+MN4 D1 P0 X1 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+MN5 X1 Cin X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+
+MN6 D1 G0 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+MN7 D2 G1 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN8 D3 G2 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+MN9 D4 G3 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+
+MN10 X2 CLK 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP5 C1 D1 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN11 C1 D1 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP6 C2 D2 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN12 C2 D2 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PS_N}
+
+MP7 C3 D3 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN13 C3 D3 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AS_N} PS={PS_N} PD={PD_N}
+
+MP8 C4 D4 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN14 C4 D4 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MK1 D1 C1 VDD VDD CMOSP W={WKEEP} L={LKEEP} AS={AS_K} AD={AD_K} PS={PS_K} PD={PD_K}
+MK2 D2 C2 VDD VDD CMOSP W={WKEEP} L={LKEEP} AS={AS_K} AD={AD_K} PS={PS_K} PD={PD_K}
+MK3 D3 C3 VDD VDD CMOSP W={WKEEP} L={LKEEP} AS={AS_K} AD={AD_K} PS={PS_K} PD={PD_K}
+MK4 D4 C4 VDD VDD CMOSP W={WKEEP} L={LKEEP} AS={AS_K} AD={AD_K} PS={PS_K} PD={PD_K}
+.ends DOMINO_CARRY
+
+VDD VDD 0 DC 1.8
+VCLKB CLKB 0 PULSE(0 1.8 1n 0.1n 0.1n 1.9n 4n)
+
+VP0 P0 0 PWL(0n 1.8 3.2n 1.8 3.3n 0 7.2n 0 7.3n 1.8)
+VP1 P1 0 PWL(0n 1.8 3.2n 1.8 3.3n 0 7.2n 0 7.3n 1.8)
+VP2 P2 0 DC 1.8
+VP3 P3 0 DC 1.8
+
+VG0 G0 0 DC 0
+VG1 G1 0 PWL(0n 0 3.2n 0 3.3n 1.8 7.2n 1.8 7.3n 0)
+VG2 G2 0 DC 0
+VG3 G3 0 DC 0
+
+VCIN Cin 0 PWL(0n 1.8 3.2n 1.8 3.3n 0)
+
+XDOM P0 P1 P2 P3 G0 G1 G2 G3 Cin CLKB C1 C2 C3 C4 VDD DOMINO_CARRY
+
+.tran 5p 12n
+
+.control
+set hcopypscolor=1
+set color0=black
+set color1=white
+
+run
+
+set curplottitle="Sayana Sajan-2025102094-Domino Carry - Dynamic Nodes"
+plot v(clkb)+10 v(xdom.d4)+7.5 v(xdom.d3)+5 v(xdom.d2)+2.5 v(xdom.d1)
+
+set curplottitle="Sayana Sajan-2025102094-Domino Carry - Carry Outputs"
+plot v(clkb)+10 v(c4)+7.5 v(c3)+5 v(c2)+2.5 v(c1)
+.endc
+.end

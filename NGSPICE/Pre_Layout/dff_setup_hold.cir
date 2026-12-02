@@ -1,0 +1,72 @@
+.include TSMC_180nm.txt
+
+.param lambda=0.09u
+.param Length=2*lambda
+.param Width_N=480n
+.param Width_P=960n
+.param WN_LOAD=10*lambda
+.param WP_LOAD=20*lambda
+
+.param tsu=300p
+.param th=300p
+
+.subckt TSPC_DFF D CLK Q VDD
+MP1 N1 D VDD VDD CMOSP W={Width_P} L={Length}
+MP2 X1 CLK N1 VDD CMOSP W={Width_P} L={Length}
+MN1 X1 D 0 0 CMOSN W={Width_N} L={Length}
+MP3 X2 CLK VDD VDD CMOSP W={Width_P} L={Length}
+MN3 X2 X1 N2 0 CMOSN W={Width_N} L={Length}
+MN4 N2 CLK 0 0 CMOSN W={Width_N} L={Length}
+MP4 X3 X2 VDD VDD CMOSP W={Width_P} L={Length}
+MN5 X3 CLK N3 0 CMOSN W={Width_N} L={Length}
+MN6 N3 X2 0 0 CMOSN W={Width_N} L={Length}
+MP5 Q X3 VDD VDD CMOSP W={Width_P} L={Length}
+MN7 Q X3 0 0 CMOSN W={Width_N} L={Length}
+.ends TSPC_DFF
+
+.subckt INV_LOAD IN OUT VDD
+MP1 OUT IN VDD VDD CMOSP W={WP_LOAD} L={Length}
+MN1 OUT IN 0 0 CMOSN W={WN_LOAD} L={Length}
+.ends INV_LOAD
+
+VDD VDD 0 1.8
+VCLK CLK 0 PULSE(0 1.8 1n 0.1n 0.1n 1.9n 4n)
+
+VD1 D1 0 PWL(0 0 {5n-tsu} 0 {5n-tsu+0.1n} 1.8)
+VD2 D2 0 PWL(0 1.8 {5n-tsu} 1.8 {5n-tsu+0.1n} 0)
+VD3 D3 0 PWL(0 0 3.2n 0 3.3n 1.8 {5n+th} 1.8 {5n+th+0.1n} 0)
+VD4 D4 0 PWL(0 1.8 3.2n 1.8 3.3n 0 {5n+th} 0 {5n+th+0.1n} 1.8)
+
+XF1 D1 CLK Q1 VDD TSPC_DFF
+XF2 D2 CLK Q2 VDD TSPC_DFF
+XF3 D3 CLK Q3 VDD TSPC_DFF
+XF4 D4 CLK Q4 VDD TSPC_DFF
+
+XL1 Q1 L1 VDD INV_LOAD
+XL2 Q2 L2 VDD INV_LOAD
+XL3 Q3 L3 VDD INV_LOAD
+XL4 Q4 L4 VDD INV_LOAD
+
+.tran 5p 8n
+
+.control
+foreach t 300p 200p 150p 100p 80p 60p 40p 20p 0p -20p -40p -60p -80p -100p -150p -200p
+  alterparam tsu = $t
+  alterparam th = $t
+  reset
+  run
+  echo
+  echo "=========== t = $t ==========="
+  
+  meas tran tcq_su_r trig v(clk) val=0.9 rise=2 targ v(q1) val=0.9 rise=1 td=4.5n
+  meas tran tcq_su_f trig v(clk) val=0.9 rise=2 targ v(q2) val=0.9 fall=1 td=4.5n
+  meas tran tcq_h_1  trig v(clk) val=0.9 rise=2 targ v(q3) val=0.9 rise=1 td=4.5n
+  meas tran tcq_h_0  trig v(clk) val=0.9 rise=2 targ v(q4) val=0.9 fall=1 td=4.5n
+  
+  meas tran q1_end find v(q1) at=7.5n
+  meas tran q2_end find v(q2) at=7.5n
+  meas tran q3_end find v(q3) at=7.5n
+  meas tran q4_end find v(q4) at=7.5n
+end
+.endc
+.end

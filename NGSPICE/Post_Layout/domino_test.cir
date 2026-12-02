@@ -1,0 +1,127 @@
+* Domino carry block: schematic vs post-layout
+.include TSMC_180nm.txt
+
+.param lambda=0.09u
+.param Length=2*lambda
+.param Width_N=5*lambda
+.param Width_P=10*lambda
+.param WN_LOAD=10*lambda
+.param WP_LOAD=20*lambda
+.param AS_N={Width_N*2.5*Length}
+.param AD_N={Width_N*2.5*Length}
+.param PS_N={2*(Width_N+2.5*Length)}
+.param PD_N={2*(Width_N+2.5*Length)}
+.param AS_P={Width_P*2.5*Length}
+.param AD_P={Width_P*2.5*Length}
+.param PS_P={2*(Width_P+2.5*Length)}
+.param PD_P={2*(Width_P+2.5*Length)}
+.param AS_NL={WN_LOAD*2.5*Length}
+.param AD_NL={WN_LOAD*2.5*Length}
+.param PS_NL={2*(WN_LOAD+2.5*Length)}
+.param PD_NL={2*(WN_LOAD+2.5*Length)}
+.param AS_PL={WP_LOAD*2.5*Length}
+.param AD_PL={WP_LOAD*2.5*Length}
+.param PS_PL={2*(WP_LOAD+2.5*Length)}
+.param PD_PL={2*(WP_LOAD+2.5*Length)}
+
+.param WKEEP=3*lambda
+.param LKEEP=6*lambda
+.param AS_K={WKEEP*2.5*Length}
+.param AD_K={WKEEP*2.5*Length}
+.param PS_K={2*(WKEEP+2.5*Length)}
+.param PD_K={2*(WKEEP+2.5*Length)}
+
+.subckt DOMINO_CARRY P0 P1 P2 P3 G0 G1 G2 G3 Cin CLK C1 C2 C3 C4 VDD
+MP1 D1 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MP2 D2 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MP3 D3 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MP4 D4 CLK VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+
+MN1 D4 P3 D3 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN2 D3 P2 D2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN3 D2 P1 D1 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN4 D1 P0 X1 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN5 X1 Cin X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MN6 D1 G0 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN7 D2 G1 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN8 D3 G2 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+MN9 D4 G3 X2 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MN10 X2 CLK 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP5 C1 D1 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN11 C1 D1 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP6 C2 D2 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN12 C2 D2 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP7 C3 D3 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN13 C3 D3 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MP8 C4 D4 VDD VDD CMOSP W={Width_P} L={Length} AS={AS_P} AD={AD_P} PS={PS_P} PD={PD_P}
+MN14 C4 D4 0 0 CMOSN W={Width_N} L={Length} AS={AS_N} AD={AD_N} PS={PS_N} PD={PD_N}
+
+MK1 D1 C1 VDD VDD CMOSP W={WKEEP} L={LKEEP} AS={AS_K} AD={AD_K} PS={PS_K} PD={PD_K}
+MK2 D2 C2 VDD VDD CMOSP W={WKEEP} L={LKEEP} AS={AS_K} AD={AD_K} PS={PS_K} PD={PD_K}
+MK3 D3 C3 VDD VDD CMOSP W={WKEEP} L={LKEEP} AS={AS_K} AD={AD_K} PS={PS_K} PD={PD_K}
+MK4 D4 C4 VDD VDD CMOSP W={WKEEP} L={LKEEP} AS={AS_K} AD={AD_K} PS={PS_K} PD={PD_K}
+.ends DOMINO_CARRY
+
+.subckt INV_LOAD IN OUT VDD
+MP1 OUT IN VDD VDD CMOSP W={WP_LOAD} L={Length} AS={AS_PL} AD={AD_PL} PS={PS_PL} PD={PD_PL}
+MN1 OUT IN 0 0 CMOSN W={WN_LOAD} L={Length} AS={AS_NL} AD={AD_NL} PS={PS_NL} PD={PD_NL}
+.ends INV_LOAD
+
+.include domino.spice
+
+VDD VDD 0 1.8
+VCLK  CLK  0 PULSE(0 1.8 2n 0.1n 0.1n 1.9n 4n)
+VCLKS CLKS 0 PULSE(0 1.8 2n 0.1n 0.1n 1.9n 4n)
+
+VP0 P0 0 1.8
+VP1 P1 0 1.8
+VP2 P2 0 1.8
+VP3 P3 0 1.8
+VG1 G1 0 0
+VG2 G2 0 0
+VG3 G3 0 0
+VCIN CIN 0 PWL(0 1.8 5n 1.8 5.1n 0)
+VG0  G0  0 PWL(0 0 9n 0 9.1n 1.8)
+VP0S P0S 0 1.8
+VP1S P1S 0 1.8
+VP2S P2S 0 1.8
+VP3S P3S 0 1.8
+VG1S G1S 0 0
+VG2S G2S 0 0
+VG3S G3S 0 0
+VCINS CINS 0 PWL(0 1.8 5n 1.8 5.1n 0)
+VG0S  G0S  0 PWL(0 0 9n 0 9.1n 1.8)
+
+XL1  C4  L1 VDD INV_LOAD
+XSCH P0S P1S P2S P3S G0S G1S G2S G3S CINS CLKS C1S C2S C3S C4S VDD DOMINO_CARRY
+XL2  C4S L2 VDD INV_LOAD
+
+.tran 1p 14n
+.control
+set hcopypscolor=1
+set color0=black
+set color1=white
+run
+
+set curplottitle="Sayana Sajan-2025102094-Domino Carry Post-Layout - Dynamic Nodes"
+plot v(clk)+10 v(d4)+7.5 v(d3)+5 v(d2)+2.5 v(d1)
+
+set curplottitle="Sayana Sajan-2025102094-Domino Carry Post-Layout - Carry Outputs"
+plot v(clk)+10 v(c4)+7.5 v(c3)+5 v(c2)+2.5 v(c1)
+
+meas tran tc1_sch  trig v(clks) val=0.9 rise=1 targ v(c1s) val=0.9 rise=1
+meas tran tc1_post trig v(clk)  val=0.9 rise=1 targ v(c1)  val=0.9 rise=1
+meas tran tc4_sch  trig v(clks) val=0.9 rise=1 targ v(c4s) val=0.9 rise=1
+meas tran tc4_post trig v(clk)  val=0.9 rise=1 targ v(c4)  val=0.9 rise=1
+meas tran tg4_sch  trig v(clks) val=0.9 rise=3 targ v(c4s) val=0.9 rise=1 td=9.5n
+meas tran tg4_post trig v(clk)  val=0.9 rise=3 targ v(c4)  val=0.9 rise=1 td=9.5n
+meas tran c4max_sch  max v(c4s) from=6.2n to=8n
+meas tran c4max_post max v(c4)  from=6.2n to=8n
+.endc
+.end
